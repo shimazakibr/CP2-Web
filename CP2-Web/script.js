@@ -89,3 +89,13 @@ while (cadastrarNovo) {
     let resposta = prompt("Deseja cadastrar outro vinho? (s/n)");
     cadastrarNovo = (resposta && resposta.toLowerCase() === 's');
 }
+// ==========================================
+// EXIBIÇÃO FINAL
+// ==========================================
+let resumoFinal = `--- RESUMO FINAL ---\n` +
+                  `Total de cadastros: ${totalCadastros}\n` +
+                  `Vinhos com estoque baixo: ${totalEstoqueBaixo}\n` +
+                  `Vinho mais antigo: ${nomeVinhoMaisAntigo} (${safraMaisAntiga})`;
+
+console.log(resumoFinal);
+alert(resumoFinal);
