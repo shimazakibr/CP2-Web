@@ -52,3 +52,40 @@ function exibirVinho(nome, safra, quantidade) {
     
     return baixoEstoque; // Retorna true se estoque for baixo
 }
+// ==========================================
+// FLUXO PRINCIPAL
+// ==========================================
+
+let cadastrarNovo = true;
+let totalCadastros = 0;
+let totalEstoqueBaixo = 0;
+let safraMaisAntiga = 9999; // Inicializa com um ano alto
+let nomeVinhoMaisAntigo = "";
+
+while (cadastrarNovo) {
+    alert("Cadastrando novo vinho...");
+    
+    // Cadastro com validação
+    let nome = validarEntrada("Nome do vinho:");
+    let safra = validarEntrada("Safra (ano):", "numero");
+    let quantidade = validarEntrada("Quantidade em estoque:", "numero");
+
+    // Processar e exibir
+    let eBaixo = exibirVinho(nome, safra, quantidade);
+    
+    // Atualizar métricas
+    totalCadastros++;
+    if (eBaixo) {
+        totalEstoqueBaixo++;
+    }
+    
+    // Comparar safra manualmente
+    if (safra < safraMaisAntiga) {
+        safraMaisAntiga = safra;
+        nomeVinhoMaisAntigo = nome;
+    }
+
+    // Perguntar se deseja continuar
+    let resposta = prompt("Deseja cadastrar outro vinho? (s/n)");
+    cadastrarNovo = (resposta && resposta.toLowerCase() === 's');
+}
